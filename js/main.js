@@ -31,7 +31,7 @@ const [projects, deps, relief] = await Promise.all([
   fetch("data/departements.min.json").then((r) => r.json()),
   new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = "data/relief.png"; }),
 ]);
-projects.push({ titre: "Montpellier en Pocket 3D", commune: "Montpellier", auteur: "Enzo Valvasori", lat: 43.6087, lon: 3.8797, medias: [], demoUrl: "https://montpellier.openworldfrance.fr/", connectee: true });
+projects.push({ titre: "Montpellier en Pocket 3D", commune: "Montpellier", auteur: "Enzo Valvasori", profil: { url: "https://x.com/EnzoVALVASORI", reseau: "X" }, lat: 43.6087, lon: 3.8797, medias: [], demoUrl: "https://montpellier.openworldfrance.fr/", connectee: true });
 const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const PAGES = new Set(["ajaccio", "arcachon", "artix", "boulogne-billancourt", "caen", "chalons-en-champagne", "grenoble", "langeais", "le-mont-saint-michel", "lyon", "marseille", "montpellier", "paris", "provins", "rouen", "sant-antonino", "toulouse"]);
 const PAGE = PAGES.has(location.pathname.slice(1)) ? location.pathname.slice(1) : "";
