@@ -43,6 +43,32 @@ async function modele(url) {
   return [g, H];
 }
 
+/* relief LiDAR HD de l'IGN habillé d'une ou deux photos aériennes (289 × 289 points) */
+async function relief(o, { bin, photos, demi, exag, flanc }) {
+  const G = 289, L = 100;
+  const img = (u) => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = u; });
+  const [buf, ...vues] = await Promise.all([fetch(bin).then((r) => { if (!r.ok) throw new Error(bin); return r.arrayBuffer(); }), ...photos.map(img)]);
+  const h = new Uint16Array(buf), Y = (m) => (m * L * exag) / (2 * demi);
+  const cv = document.createElement("canvas"); cv.width = cv.height = 1024;
+  const c2 = cv.getContext("2d");
+  const tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
+  const peindre = (k) => { c2.globalAlpha = 1; c2.drawImage(vues[0], 0, 0, 1024, 1024); if (vues[1]) { c2.globalAlpha = k; c2.drawImage(vues[1], 0, 0, 1024, 1024); } tex.needsUpdate = true; };
+  peindre(0);
+  const geo = new T.PlaneGeometry(L, L, G - 1, G - 1); geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position; let min = 1e9;
+  for (let i = 0; i < pos.count; i++) { const y = Y(h[i] / 20 - 100); pos.setY(i, y); min = Math.min(min, y); }
+  geo.computeVertexNormals();
+  o.objet.add(new T.Mesh(geo, lam("#ffffff", { map: tex })));
+  const pied = min - 5, flancs = [];
+  const bord = (idx) => { for (let a = 0; a < G - 1; a++) { const i = idx(a), j = idx(a + 1), p = [pos.getX(i), pos.getY(i), pos.getZ(i)], q = [pos.getX(j), pos.getY(j), pos.getZ(j)]; flancs.push(...p, p[0], pied, p[2], ...q, ...q, p[0], pied, p[2], q[0], pied, q[2]); } };
+  bord((a) => a); bord((a) => (G - 1) * G + a); bord((a) => a * G); bord((a) => a * G + G - 1);
+  const f = new T.BufferGeometry(); f.setAttribute("position", new T.Float32BufferAttribute(flancs, 3)); f.computeVertexNormals();
+  o.objet.add(new T.Mesh(f, lam(flanc, { side: T.DoubleSide, flatShading: true })));
+  o.objet.position.y = -pied;
+  o.ombres = false;
+  return { L, Y, pied, peindre };
+}
+
 /* ---- les quatre scènes ---- */
 const scenes = {
   async glacier(o) {
@@ -76,78 +102,54 @@ const scenes = {
     };
   },
 
-  async arc(o) {
-    const [m] = await modele("models/arc.bin");
-    o.objet.add(m, bloc(22, 2.2, 28, "#e4dcc9"));
+  async rhino(o) {
+    const [m] = await modele("models/rhino.bin");
+    o.objet.add(m, bloc(21, 2.2, 21, "#e4dcc9"));
     o.objet.position.y = 2.2;
-    o.vue = { yaw: Math.PI / 2 - 0.45, amp: 0.42, pitch: 0.3 };
-    const spots = [-1, 1].map((s) => { const l = new T.PointLight("#ffb561", 0, 40, 1.6); l.position.set(s * 8, 3, 0); o.scene.add(l); return l; });
+    o.vue = { yaw: 0.9, amp: 0.7, pitch: 0.24 };
+    const teintes = [], mats = [];
+    m.traverse((c) => { if (c.isMesh) { mats.push(c.material); teintes.push(c.material.color.clone()); } });
+    const cuivre = new T.Color("#c08a58");
+    const spot = new T.PointLight("#ffd9a8", 0, 80, 1.5); spot.position.set(14, 22, 12); o.scene.add(spot);
+    const dos = new T.PointLight("#7f9cff", 0, 80, 1.5); dos.position.set(-16, 12, -14); o.scene.add(dos);
     let k = 0, but = 0;
     o.etat = (i) => { but = i; };
     o.anime = (dt) => {
       if (k === but) return;
       k = but > k ? Math.min(1, k + dt * 1.8) : Math.max(0, k - dt * 1.8);
-      o.ciel.intensity = 2.1 - 1.75 * k; o.soleil.intensity = 1.7 - 1.55 * k;
-      for (const l of spots) l.intensity = 190 * k;
+      o.ciel.intensity = 2.1 - 1.7 * k; o.soleil.intensity = 1.7 - 1.3 * k;
+      spot.intensity = 620 * k; dos.intensity = 420 * k;
+      mats.forEach((x, i) => x.color.copy(teintes[i]).lerp(cuivre, k));
       o.el.classList.toggle("nuit", k > 0.5);
     };
   },
 
-  async eau(o) {
-    const [m, H] = await modele("models/eau.bin");
-    const [w, , d] = H.taille;
-    o.objet.add(m, bloc(w + 10, 5, d + 16, "#b9cf94"));
-    const A = new T.Vector3().fromArray(H.extra.a), B = new T.Vector3().fromArray(H.extra.b), dir = B.clone().sub(A), long = dir.length();
-    const rot = Math.atan2(-dir.z, dir.x);
-    const lit = new T.Mesh(new T.BoxGeometry(long, 0.35, 2.3), lam("#3fa9e6"));
-    lit.position.copy(A).add(B).multiplyScalar(0.5); lit.rotation.y = rot; o.objet.add(lit);
-    const flots = Array.from({ length: 14 }, () => { const q = new T.Mesh(new T.BoxGeometry(2.4, 0.4, 2.4), lam("#d4f0ff")); q.rotation.y = rot; o.objet.add(q); return q; });
-    o.objet.position.y = 5;
-    o.vue = { yaw: -0.5, amp: 0.2, pitch: 0.34 };
-    let coule = 1, t = 0;
-    o.etat = (i) => { coule = i === 0 ? 1 : 0; if (coule) t = 0; lit.visible = !!coule; flots.forEach((q) => (q.visible = !!coule)); };
-    o.anime = (dt) => {
-      if (!coule) return;
-      t += dt;
-      flots.forEach((q, i) => { const u = (i / flots.length + t * 0.11) % 1; q.position.copy(A).addScaledVector(dir, u); q.position.y += 0.3; });
-    };
-    o.anime(0);
-  },
-
-  async place(o) {
-    const [m] = await modele("models/fontaine.bin");
-    m.scale.multiplyScalar(1.45);
-    o.objet.add(bloc(32, 2.2, 32, "#e8dfcd"), m);
-    const joint = lam("#d8cdb6");
-    for (let i = -12; i <= 12; i += 6) for (const horiz of [0, 1]) { const l = new T.Mesh(new T.BoxGeometry(horiz ? 32 : 0.16, 0.04, horiz ? 0.16 : 32), joint); l.position.set(horiz ? 0 : i, 0.02, horiz ? i : 0); l.receiveShadow = true; o.objet.add(l); }
-    const plus = new T.Group(); o.objet.add(plus);
-    const tronc = lam("#8a6a4c"), feuilles = ["#6fae5b", "#83bd62", "#5c9c52"].map((c) => lam(c, { flatShading: true }));
-    [[-12.5, -12.5], [-4.5, -13.5], [4.5, -13.5], [12.5, -12.5], [-13.5, -3.5], [13.5, -3.5], [-13.5, 6], [13.5, 6]].forEach(([x, z], i) => {
-      const a = new T.Group(); a.position.set(x, 0, z);
-      const t = new T.Mesh(new T.CylinderGeometry(0.28, 0.4, 3, 7), tronc); t.position.y = 1.5;
-      const f = new T.Mesh(new T.IcosahedronGeometry(2.5 + (i % 3) * 0.3, 1), feuilles[i % 3]); f.position.y = 4.4;
-      t.castShadow = f.castShadow = true; a.add(t, f); plus.add(a);
-    });
-    const bois = lam("#b5733f"), fer = lam("#3d4048");
-    for (const [x, z, r] of [[-11.2, 3, Math.PI / 2], [11.2, 3, -Math.PI / 2], [0, -11.2, 0], [-6, 12.6, Math.PI], [6, 12.6, Math.PI]]) {
-      const b = new T.Group(); b.position.set(x, 0, z); b.rotation.y = r;
-      const assise = new T.Mesh(new T.BoxGeometry(3.6, 0.25, 1.1), bois); assise.position.y = 0.75;
-      const dos = new T.Mesh(new T.BoxGeometry(3.6, 0.8, 0.2), bois); dos.position.set(0, 1.35, -0.55);
-      b.add(assise, dos);
-      for (const s of [-1.5, 1.5]) { const p = new T.Mesh(new T.BoxGeometry(0.2, 0.7, 0.9), fer); p.position.set(s, 0.35, 0); b.add(p); }
-      b.traverse((c) => (c.castShadow = true)); plus.add(b);
-    }
-    o.objet.position.y = 2.2;
-    o.vue = { yaw: 0.6, amp: 0.5, pitch: 0.55 };
+  async maree(o) {
+    const R2 = await relief(o, { bin: "a/msm.bin", photos: ["a/msm-now.webp"], demi: 270, exag: 1.15, flanc: "#a89b86" });
+    const { L, Y } = R2;
+    const eau = new T.Mesh(new T.BoxGeometry(L * 0.999, 1, L * 0.999), new T.MeshLambertMaterial({ color: "#2f86b8", transparent: true, opacity: 0.82, depthWrite: false }));
+    o.objet.add(eau);
+    o.vue = { yaw: 0.5, amp: 0.5, pitch: 0.5 };
+    // niveaux en mètres (altitude IGN) : sable découvert, puis grande marée
+    const bas = 1.2, haut = 7;
     let k = 0, but = 0, t = 0;
-    plus.visible = false;
+    const poser = () => { const n = Y(bas + (haut - bas) * k * k * (3 - 2 * k)), pied = R2.pied; eau.scale.y = n - pied; eau.position.y = (n + pied) / 2; eau.visible = k > 0; };
+    poser();
     o.etat = (i) => { but = i; };
     o.anime = (dt) => {
-      if (!o.touche && !calme) { t += dt; const v = Math.floor(t / 3.6) % 2; if (v !== but) { but = v; o.marque(v); } }
-      if (k === but) return;
-      k = but > k ? Math.min(1, k + dt * 1.8) : Math.max(0, k - dt * 1.8);
-      plus.visible = k > 0;
-      for (const a of plus.children) a.scale.setScalar(k * k * (3 - 2 * k) || 0.001);
+      if (!o.touche && !calme) { t += dt; const v = Math.floor(t / 4) % 2; if (v !== but) { but = v; o.marque(v); } }
+      if (k !== but) { k = but > k ? Math.min(1, k + dt * 0.55) : Math.max(0, k - dt * 0.55); poser(); }
+    };
+  },
+
+  async dune(o) {
+    const R2 = await relief(o, { bin: "a/pilat.bin", photos: ["a/pilat-1950.webp", "a/pilat-now.webp"], demi: 650, exag: 2.2, flanc: "#c9ae7e" });
+    o.vue = { yaw: -0.35, amp: 0.34, pitch: 0.66 };
+    let k = 0, but = 0, t = 0;
+    o.etat = (i) => { but = i; };
+    o.anime = (dt) => {
+      if (!o.touche && !calme) { t += dt; const v = Math.floor(t / 3.4) % 2; if (v !== but) { but = v; o.marque(v); } }
+      if (k !== but) { k = but > k ? Math.min(1, k + dt * 1.4) : Math.max(0, k - dt * 1.4); R2.peindre(k); }
     };
   },
 };
