@@ -89,7 +89,18 @@ Au 26 décembre 2026, **17 communes** ont un projet sur la carte : [voir commune
 
 **Une erreur sur un projet ?** [Demander une correction ou un retrait](https://github.com/Open3DWorld/openworldfrance/issues/new?template=correction.yml).
 
-<div align="center"><img src="docs/img/carte-sete.jpg" alt="Carte à partager de Sète : pionnier recherché" width="320"></div>
+<table>
+<tr>
+<td width="33%"><img src="docs/img/carte-montpellier.jpg" alt="Carte à partager de Montpellier : carte connectée" width="100%"></td>
+<td width="33%"><img src="docs/img/carte-paris.jpg" alt="Carte à partager de Paris : déjà sur la carte" width="100%"></td>
+<td width="33%"><img src="docs/img/carte-marseille.jpg" alt="Carte à partager de Marseille : déjà sur la carte" width="100%"></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/img/carte-le-mont-saint-michel.jpg" alt="Carte à partager de Le Mont-Saint-Michel : déjà sur la carte" width="100%"></td>
+<td width="33%"><img src="docs/img/carte-sete.jpg" alt="Carte à partager de Sète : pionnier recherché" width="100%"></td>
+<td width="33%"><img src="docs/img/carte-carcassonne.jpg" alt="Carte à partager de Carcassonne : pionnier recherché" width="100%"></td>
+</tr>
+</table>
 
 ## Connecter ta carte
 
