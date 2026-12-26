@@ -4,7 +4,7 @@
   const LIEUX = [
     ["Place de la Comédie", "c-opera", "r-comedie"], ["Arc de triomphe", "c-arc", "m-arc"], ["Le Peyrou", "c-peyrou", "r-peyrou"],
     ["L’Arbre Blanc", "c-arbre", "r-arbre"], ["Cathédrale Saint-Pierre", "c-cathedrale", ""], ["Église Saint-Roch", "", "r-stroch"],
-    ["Antigone", "c-antigone", ""], ["La Préfecture", "c-fabre", "r-pref"], ["Gare Saint-Roch", "", "r-gare"],
+    ["Antigone", "c-antigone", ""], ["La Préfecture", "c-fabre", "r-pref"], ["Gare Saint-Roch", "c-gare", "r-gare"],
   ];
   const sec = document.getElementById("vitrine"), entrer = document.getElementById("entrer");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
