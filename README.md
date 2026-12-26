@@ -74,10 +74,10 @@ Au 26 décembre 2026, **17 communes** ont un projet sur la carte : [voir commune
 
 | Dépôt | À quoi il sert |
 |---|---|
-| [**openworldfrance**](https://github.com/Open3DWorld/openworldfrance) | Le site et sa carte (ce dépôt) |
-| [**methode**](https://github.com/Open3DWorld/methode) | Reconstruire une ville : rues, bâtiments, arbres, lumière, illustrés |
-| [**openworld-standard**](https://github.com/Open3DWorld/openworld-standard) | Décrire une carte pour qu’elle se relie aux autres |
-| [**FranceTotem**](https://github.com/Open3DWorld/FranceTotem) | Le totem de chaque commune : un objet, un animal, un plat, une statue |
+| <a href="https://github.com/Open3DWorld/openworldfrance"><img src="docs/img/depots/openworldfrance.png" alt="OpenWorldFrance" width="214"></a> | Le site et sa carte (ce dépôt) |
+| <a href="https://github.com/Open3DWorld/methode"><img src="docs/img/depots/methode.png" alt="Méthode" width="214"></a> | Reconstruire une ville : rues, bâtiments, arbres, lumière, illustrés |
+| <a href="https://github.com/Open3DWorld/openworld-standard"><img src="docs/img/depots/openworld-standard.png" alt="OpenWorld Standard" width="214"></a> | Décrire une carte pour qu’elle se relie aux autres |
+| <a href="https://github.com/Open3DWorld/FranceTotem"><img src="docs/img/depots/francetotem.png" alt="FranceTotem" width="214"></a> | Le totem de chaque commune : un objet, un animal, un plat, une statue |
 
 ## Participer
 
