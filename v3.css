@@ -179,6 +179,7 @@ body.blog{margin:0;background:var(--warm);color:var(--dark);font:500 17px/1.65 M
 /* packs */
 .blog.packs main{max-width:1040px}
 .blog.packs h1{font-size:clamp(40px,7vw,72px);letter-spacing:-.035em;line-height:1;margin:18px 0 12px}
+.blog.packs .pk-titre{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;margin:44px 0 0}
 .pk-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:28px 0}
 .pk{display:flex;flex-direction:column;background:#fff;border:1px solid var(--edge);border-radius:18px;overflow:hidden}
 .pk>img{display:block;width:100%;height:auto;background:#fff4ee;filter:none}
