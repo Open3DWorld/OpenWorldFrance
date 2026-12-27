@@ -188,6 +188,12 @@ body.blog{margin:0;background:var(--warm);color:var(--dark);font:500 17px/1.65 M
 .blog.packs .pk .pr-actions{margin:auto 0 0}
 .blog.packs .pr-credit a{color:var(--dark);font-weight:700}
 .pk .pr-actions span{margin-left:auto;font-size:12.5px;color:var(--grey)}
+@media(min-width:761px){
+.pk:first-child{grid-column:1/-1;flex-direction:row;align-items:stretch}
+.pk:first-child>img{width:62%;object-fit:cover;aspect-ratio:16/9}
+.pk:first-child>div{justify-content:center}
+.pk:first-child .pr-actions{margin:0!important;flex-wrap:wrap}
+.pk:first-child .pr-actions span{margin-left:0;width:100%}}
 @media(max-width:760px){.pk-grille{grid-template-columns:1fr}}
 
 /* boutons en relief */
