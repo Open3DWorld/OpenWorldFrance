@@ -35,3 +35,6 @@ body.commun .billets .art h2{font:700 22px/1.2 Brico,system-ui,sans-serif;letter
 body.commun .billets .art p{margin:0 0 16px;font-size:15px;color:var(--grey)}
 @media(max-width:760px){body.commun .art-grille.billets{grid-template-columns:1fr}body.commun main{padding-top:112px}}
 body.commun article.billet{margin:0}
+body.commun.presse:not(.packs):not(.nous) main{max-width:1040px}
+body.commun .pr-grille:not(.pr-logos) a:first-child:nth-last-child(odd){grid-column:1/-1}
+@media(max-width:600px){body.commun .pr-grille:not(.pr-logos){grid-template-columns:1fr}}

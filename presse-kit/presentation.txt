@@ -6,6 +6,8 @@ OpenWorldFrance rassemble sur une seule carte les villes de France reconstruites
 Repères au 27 décembre 2026 : 24 projets, 24 créateurs, 17 villes.
 Chaque projet appartient à son auteur.
 
-Visuels : Montpellier en Pocket 3D, Enzo Valvasori, pour OpenWorldFrance. Données © IGN et contributeurs OpenStreetMap.
+La carte. Captures d’openworldfrance.fr, pour OpenWorldFrance. Données © IGN · Relief Terrain Tiles.
+Montpellier en 3D. Visuels : Montpellier en Pocket 3D, Enzo Valvasori, pour OpenWorldFrance. Données © IGN et contributeurs OpenStreetMap.
+Packs 3D. Scènes composées avec les packs 3D d’OpenWorldFrance, dont des modèles d’autres créateurs (CC BY, CC BY-SA, CC0). Auteurs à citer : openworldfrance.fr/packs.
 
 Contact presse : contact@openworldfrance.fr
