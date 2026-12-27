@@ -1,0 +1,37 @@
+/* Pages secondaires : mêmes barre, fond, titres, cartes et pied de page que l'accueil */
+:root{--gut:max(clamp(18px,4vw,40px),calc((100% - 1160px)/2))}
+body.commun{position:relative;overflow-x:hidden}
+body.commun::before{content:'';position:absolute;inset:0 0 auto;height:520px;z-index:-1;background-image:linear-gradient(180deg,rgba(255,255,255,0) 62%,var(--warm) 100%),radial-gradient(46% 62% at 50% 42%,#fff 30%,rgba(255,255,255,0) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' fill='none' stroke='%230d1020' stroke-opacity='.065' stroke-width='1.2'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66v34'/%3E%3C/svg%3E"),linear-gradient(180deg,#fff 40%,#fff3ec 70%,#ffe2d5 100%)}
+body.commun{z-index:0}
+body.commun>header{position:fixed;inset:0 0 auto;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,3vw,40px);font:400 16px/normal Brico,system-ui,sans-serif;color:#0d1020;transition:background .3s,padding .3s}
+body.commun>header *{box-sizing:content-box}
+body.commun>header.solid{background:#fff;padding-top:10px;padding-bottom:10px;border-bottom:1px solid rgba(13,16,32,.12)}
+@media(min-width:1000px){body.commun>header{padding-left:var(--gut);padding-right:var(--gut)}}
+body.commun>header .brand{display:flex;align-items:center;flex:none;font-size:18px}
+body.commun>header .brand img{display:block;height:55px;width:auto;margin:-10px 0 -6px}
+body.commun>header nav{display:flex;gap:26px;margin-left:auto;margin-right:16px;align-items:center}
+body.commun>header nav a{color:inherit;text-decoration:none;font-weight:600}
+body.commun>header nav a[aria-current=page]{color:var(--coral-ink)}
+html body.commun>header nav a.go{display:inline;min-height:0;padding:10px 18px;font-size:16px;line-height:normal;color:#fff}
+@media(max-width:900px){body.commun>header nav a:not(.go){display:none}}
+@media(max-width:480px){body.commun>header{gap:8px}body.commun>header .brand img{height:50px}html body.commun>header nav a.go{padding:9px 13px}}
+@media(max-width:350px){body.commun>header .brand img{height:44px}}
+
+body.commun main{padding-top:140px;padding-bottom:clamp(56px,7vw,100px)}
+html body.blog.commun main>h1{font:700 clamp(34px,4.6vw,54px)/1.08 Brico,system-ui,sans-serif;letter-spacing:-.025em;text-align:center;margin:0 0 18px}
+body.commun main>h1 em,body.commun main>h2 em{font-style:normal;color:var(--coral-ink)}
+body.commun main>h1+p{max-width:660px;margin:0 auto 24px;text-align:center;color:var(--grey);font-size:18px}
+body.commun main>h1+.art-grille,body.commun main>h1+.posts{margin-top:40px}
+body.commun.presse:not(.packs):not(.nous) main>h1~p{text-align:center;max-width:660px;margin-left:auto;margin-right:auto}
+body.commun.presse:not(.packs):not(.nous) main>.pr-actions{justify-content:center}
+body.commun.presse main>h2{font:700 clamp(26px,3vw,34px)/1.15 Brico,system-ui,sans-serif;letter-spacing:-.025em;text-align:center;margin:56px 0 20px}
+body.commun.packs main>.pk-titre{font-size:clamp(30px,4.2vw,50px);margin:72px 0 0}
+body.commun.nous main>.pr-actions{justify-content:center}
+body.commun.blogue main{max-width:1040px}
+body.commun .art-grille.billets{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.commun .billets .art>img{aspect-ratio:16/10;background:#fff}
+body.commun .billets .art>img.entier{object-fit:contain;padding:10px 0;box-sizing:border-box}
+body.commun .billets .art h2{font:700 22px/1.2 Brico,system-ui,sans-serif;letter-spacing:-.015em;margin:0 0 8px}
+body.commun .billets .art p{margin:0 0 16px;font-size:15px;color:var(--grey)}
+@media(max-width:760px){body.commun .art-grille.billets{grid-template-columns:1fr}body.commun main{padding-top:112px}}
+body.commun article.billet{margin:0}
