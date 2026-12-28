@@ -104,14 +104,9 @@ Au 26 décembre 2026, **17 communes** ont un projet sur la carte : [voir commune
 
 ## Connecter ta carte
 
-Ta carte se relie aux autres si elle suit [**la structure**](docs/STRUCTURE.md) : une fiche `openworld.json`, un modèle `.glb` en mètres (X vers l’est, Y vers le haut, Z vers le sud) et le totem de ta commune.
+Tu as déjà une carte ? Une fiche et un lien suffisent : [**openworldfrance.fr/contribuer**](https://openworldfrance.fr/contribuer?mode=connecter).
 
-```bash
-node outils/demarrer.mjs 34301 ../ma-carte    # prépare la fiche et une maquette IGN
-node outils/verifier.mjs ../ma-carte          # dit ce qu’il reste à corriger
-```
-
-Puis envoie le lien de ton dépôt avec [**Connecter ma carte**](https://github.com/Open3DWorld/openworldfrance/issues/new?template=connecter.yml). Pour l’instant, les cartes sont rattachées à la main.
+La structure (version 2) est décrite sur [**doc.openworldfrance.fr**](https://doc.openworldfrance.fr), avec le schéma et les outils dans [openworld-standard](https://github.com/Open3DWorld/openworld-standard). Pour l’instant, les cartes sont rattachées à la main.
 
 ## Technologies
 

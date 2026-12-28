@@ -1,10 +1,10 @@
 name: Connecter ma carte
-description: Ouvre ton code et relie ta carte aux autres
+description: Relie ta carte aux autres
 title: "[Carte] "
 body:
   - type: markdown
     attributes:
-      value: "Ta carte reste à toi : ton dépôt, ta licence. Cette demande est publique. Avant de l’envoyer, suis [la structure](https://github.com/Open3DWorld/openworldfrance/blob/main/docs/STRUCTURE.md) et lance `node outils/verifier.mjs` sur ta carte."
+      value: "Ta carte reste à toi : ton dépôt, ta licence. Cette demande est publique. Un lien suffit ; la fiche `openworld.json` est un plus ([documentation](https://doc.openworldfrance.fr/commencer/connecter/))."
   - type: input
     id: commune
     attributes:
@@ -20,14 +20,14 @@ body:
   - type: input
     id: code
     attributes:
-      label: Lien vers le code
-      description: Pas encore public ? Laisse vide et dis-nous où tu en es.
+      label: Lien vers ta carte
+      description: Démo, vidéo ou code. Le code n'a pas besoin d'être public.
   - type: input
     id: licence
     attributes:
       label: Licence choisie
-      placeholder: MIT, GPL, CC BY…
+      placeholder: MIT, GPL, CC BY, tous droits réservés…
   - type: textarea
     id: details
     attributes:
-      label: Données et outils utilisés
+      label: Données et outils utilisés, ou ta fiche openworld.json
