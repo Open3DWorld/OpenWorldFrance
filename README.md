@@ -121,7 +121,7 @@ Puis envoie le lien de ton dépôt avec [**Connecter ma carte**](https://github.
 
 Données © IGN (Licence Ouverte) · Relief : Terrain Tiles · [Three.js](https://github.com/mrdoob/three.js) (MIT) · Police [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) (OFL). Les vidéos et images des créateurs cités leur appartiennent.
 
-© 2026 Enzo Valvasori. [PolyForm Noncommercial 1.0.0](LICENSE) : usage, modification et partage libres à des fins non commerciales, avec la licence et la mention de copyright. Pour un usage commercial, demande-moi. Voir [NOTICE](NOTICE) et [CONTRIBUTING](CONTRIBUTING.md).
+© 2026 OpenWorldFrance. [PolyForm Noncommercial 1.0.0](LICENSE) : usage, modification et partage libres à des fins non commerciales, avec la licence et la mention de copyright. Pour un usage commercial, écris à contact@openworldfrance.fr. Voir [NOTICE](NOTICE) et [CONTRIBUTING](CONTRIBUTING.md).
 
 <div align="center">
 
