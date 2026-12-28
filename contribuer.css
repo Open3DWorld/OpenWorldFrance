@@ -1,0 +1,33 @@
+.ct{max-width:920px;margin:0 auto;padding:0 18px}
+.ct [hidden]{display:none!important}
+.ct-cherche{position:relative;max-width:520px;margin:0 auto}
+.ct input{width:100%;box-sizing:border-box;font:600 17px Manrope,system-ui,sans-serif;padding:14px 20px;border:1px solid rgba(13,16,32,.18);border-radius:99px;background:#fff;color:#0d1020}
+.ct-sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:3;background:#fff;border:1px solid rgba(13,16,32,.14);border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(13,16,32,.12)}
+.ct-sugg button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 20px;font:600 15px Manrope,system-ui,sans-serif;cursor:pointer;color:#0d1020}
+.ct-sugg button:hover,.ct-sugg button:focus-visible{background:#fff3ec}
+.ct h2{font:700 clamp(24px,3vw,32px)/1.15 Brico,system-ui,sans-serif;letter-spacing:-.02em;margin:44px 0 14px;color:#0d1020}
+.ct-filtre{margin:0 0 12px}
+.ct ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ct li{background:#fff;border:1px solid rgba(13,16,32,.12);border-radius:14px}
+.ct li>button{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:14px 18px;text-align:left;font:600 16px Manrope,system-ui,sans-serif;color:#0d1020;cursor:pointer}
+.ct li small{display:block;font-weight:400;color:#5b6070;font-size:13px}
+.ct .etat{flex:none;font-size:12px;border-radius:99px;padding:4px 10px;background:#e8f6ee;color:#17663a}
+.ct .etat.prise{background:#fff0d9;color:#8a5200}
+.ct-voies{padding:0 18px 18px;display:flex;flex-wrap:wrap;gap:8px}
+.ct-voies a,.ct-voies button,.ct-plus{font:700 14px Manrope,system-ui,sans-serif;border:1px solid rgba(13,16,32,.18);border-radius:99px;padding:10px 16px;background:#fff;color:#0d1020;text-decoration:none;cursor:pointer}
+.ct-voies .go{background:#0d1020;color:#fff;border-color:#0d1020}
+.ct-voies textarea{width:100%;box-sizing:border-box;min-height:200px;font:13px/1.5 ui-monospace,monospace;border-radius:10px;padding:12px;border:1px solid rgba(13,16,32,.18)}
+.ct-plus{display:block;margin:14px auto 0}
+.ct-choix{display:flex;width:max-content;max-width:100%;margin:0 auto 22px;padding:4px;gap:4px;background:#fff;border:1px solid rgba(13,16,32,.14);border-radius:99px}
+.ct-choix button{border:0;background:none;border-radius:99px;padding:10px 18px;font:700 14px Manrope,system-ui,sans-serif;color:#0d1020;cursor:pointer}
+.ct-choix button[aria-pressed=true]{background:#0d1020;color:#fff}
+#connecter{max-width:520px;margin:0 auto;display:grid;gap:14px}
+#connecter label{display:grid;gap:6px;font:700 14px Manrope,system-ui,sans-serif;color:#0d1020}
+#connecter input{border-radius:14px;font-weight:400}
+#connecter .ct-voies{padding:4px 0 0;justify-content:center}
+#connecter .ct-ia{display:grid;gap:10px}
+.ct-ia .ct-plus{margin:0 auto;background:#0d1020;color:#fff;border-color:#0d1020}
+.ct-ia textarea{width:100%;box-sizing:border-box;height:170px;font:13px/1.5 ui-monospace,monospace;border-radius:12px;padding:12px;border:1px solid rgba(13,16,32,.18);background:#fff;color:#0d1020}
+.ct-ou{margin:6px 0 0;text-align:center;font-size:14px;color:#5b6070}
+.ct-droits{margin:0}
+.ct-droits{margin:28px 0 0;font-size:13px;color:#5b6070;text-align:center}

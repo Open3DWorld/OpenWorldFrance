@@ -140,7 +140,7 @@ function relier(p) {
   const seul = libres.length === 1 ? libres[0] : null, q = seul ? seul.titre : "", e = encodeURIComponent;
   const depot = (c) => /^https:\/\/github\.com\//.test(c.sourceUrl || ""), code = seul && depot(seul) ? seul.sourceUrl : "";
   const lieu = fini ? "" : p.name + (p.dep ? " (" + p.dep + ")" : "");
-  const form = "https://github.com/Open3DWorld/openworldfrance/issues/new?template=connecter.yml" + (fini ? "" : "&title=" + e("[Carte] " + (q || p.name)) + "&commune=" + e(lieu) + (q ? "&projet=" + e(q) : "") + (code ? "&code=" + e(code) : ""));
+  const form = "/contribuer?mode=connecter" + (fini ? "" : "&nom=" + e(lieu) + (code ? "&lien=" + e(code) : ""));
   const mail = "mailto:contact@openworldfrance.fr?subject=" + e("Connecter ma carte" + (fini ? "" : " : " + p.name)) + "&body=" + e("Nom de ma carte : " + q + "\nLien vers le code : " + code + "\nLicence : \n");
   const premiere = new Set(projects.filter((c) => c.connectee).map((c) => c.commune)).size === 1;
   const titre = fini ? "Cette carte est connectée\u00a0!" : p.list.length ? "C’est ta carte\u00a0?" : "Tu as déjà ta carte d’ici\u00a0?";
