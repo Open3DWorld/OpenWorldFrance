@@ -4,7 +4,7 @@ title: "[Carte] "
 body:
   - type: markdown
     attributes:
-      value: "Ta carte reste à toi : ton dépôt, ta licence. Cette demande est publique. Un lien suffit ; la fiche `openworld.json` est un plus ([documentation](https://doc.openworldfrance.fr/commencer/connecter/))."
+      value: "Le plus simple : donne https://openworldfrance.fr/agent.md à ton IA, elle prépare tout. Ta carte reste à toi : ton dépôt, ta licence. Cette demande est publique. Un lien suffit ; la fiche `openworld.json` est un plus ([documentation](https://doc.openworldfrance.fr/commencer/connecter/))."
   - type: input
     id: commune
     attributes:

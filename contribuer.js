@@ -53,7 +53,7 @@ npm install
 node tools/start.mjs ${commune.code} ../ma-carte
 Améliore la maquette obtenue, lieu par lieu, en commençant par ce que je connais (demande-le-moi).
 Complète openworld.json sans rien inventer, puis vérifie avec : node tools/validate.mjs ../ma-carte
-Quand c'est prêt, prépare la demande : https://github.com/${DEPOT}/issues/new?template=connecter.yml
+Quand c'est prêt, mets-la en ligne en suivant https://openworldfrance.fr/agent.md
 
 ${commun}`;
   return `Aide-moi à modéliser en 3D « ${m.nom} » à ${commune.nom} pour OpenWorldFrance.
@@ -73,7 +73,7 @@ function voies(m){
   const zoneTexte=el('textarea',{readOnly:true,hidden:true,value:prompt(m)}); zoneTexte.setAttribute('aria-label','Texte à coller dans votre IA');
   const copier=el('button',{type:'button',className:'go',textContent:'Construire avec mon IA',onclick:async()=>{zoneTexte.hidden=false;
     try{await navigator.clipboard.writeText(zoneTexte.value);copier.textContent='Texte copié : collez-le dans votre IA';}catch{zoneTexte.select();copier.textContent='Copiez le texte ci-dessous';}}});
-  if(m.carte)d.append(el('button',{type:'button',textContent:'J’ai déjà une carte',onclick:()=>{mode(true,commune.nom);form.scrollIntoView({block:'center'});}}));
+  if(m.carte)d.append(el('button',{type:'button',textContent:'J’ai déjà une carte',onclick:()=>{mode(true,commune.nom);volet.scrollIntoView({block:'center'});}}));
   d.append(lien('Envoyer mes photos',`mailto:${MAIL}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`),copier,
     prises.has(m.id)?lien('Rejoindre la personne qui s’en occupe',prises.get(m.id)):lien('Je la réserve',`https://github.com/${DEPOT}/issues/new?title=${encodeURIComponent(sujet)}&body=${encodeURIComponent('Je m’en occupe. Première image prévue le : ')}`),
     el('button',{type:'button',textContent:'Partager',onclick:async e=>{const url=`${location.origin}${location.pathname}?commune=${commune.code}&m=${m.id}`;
@@ -90,37 +90,17 @@ function dessine(ouvre){
   }));
   plus.hidden=vus.length<=montre;
 }
-const form=$('#connecter');
-function mode(connecte,nom){form.hidden=!connecte;$('#creer').hidden=connecte;$('#c-connecter').setAttribute('aria-pressed',String(connecte));$('#c-creer').setAttribute('aria-pressed',String(!connecte));
-  if(nom)form.elements.commune.value=nom;
-  if(connecte)queueMicrotask(majIa);
+const volet=$('#connecter'), phrase=$('#phrase');
+const direPhrase=nom=>{phrase.textContent=`Lis https://openworldfrance.fr/agent.md et mets ma carte${nom?` de ${nom}`:''} en ligne.`;};
+function mode(connecte,nom){volet.hidden=!connecte;$('#creer').hidden=connecte;$('#c-connecter').setAttribute('aria-pressed',String(connecte));$('#c-creer').setAttribute('aria-pressed',String(!connecte));
+  if(nom)direPhrase(nom);
   const u=new URL(location.href);connecte?u.searchParams.set('mode','connecter'):u.searchParams.delete('mode');history.replaceState(null,'',u);}
 $('#c-creer').onclick=()=>mode(false);
 $('#c-connecter').onclick=()=>mode(true,commune?.nom);
-const jonction=()=>{const v=n=>form.elements[n].value.trim();return `Connecte ma carte existante à OpenWorldFrance. Ne la reconstruis pas et ne réécris pas mon code.
-${v('commune')?`\nCommune ou territoire : ${v('commune')}`:''}${v('auteur')?`\nNom à afficher : ${v('auteur')}`:''}${v('lien')?`\nMa carte : ${v('lien')}`:''}
-
-1. Lis mon projet. Puis clone https://github.com/Open3DWorld/openworld-standard dans un dossier à part et lis docs/STANDARD.fr.md, format/openworld.schema.json et format/example.
-2. Vise d'abord le palier 1 : dans un dossier openworld-fiche/, écris openworld.json (version 2) avec ma commune, son code INSEE, mon lien (map.demo ou map.code), les licences et chaque source de données avec sa nature. Aucun modèle 3D ni code public n'est nécessaire à ce palier.
-3. Vérifie : node tools/validate.mjs <chemin du dossier>
-4. Ensuite, dis-moi ce qu'il faudrait pour le palier 2 (un .glb et son repère) ou 3 (terrain calé sur l'IGN), et ne le fais que si je te le demande.
-5. N'invente rien : si tu ignores une source ou une licence, demande-moi. Signale tout ce dont la licence interdit la redistribution (Google Maps, ressources de jeux).
-6. Montre-moi la fiche et attends mon accord avant d'envoyer. Ensuite, prépare la demande, avec la fiche collée dans le texte : https://github.com/${DEPOT}/issues/new?template=connecter.yml (contribution : https://github.com/${DEPOT}/blob/main/CONTRIBUTING.md)
-
-La carte est relue puis rattachée à la main.`;};
-const zoneIa=$('#ia-texte'), majIa=()=>{zoneIa.value=jonction();};
-form.addEventListener('input',majIa);
-$('#ia').onclick=async e=>{majIa();try{await navigator.clipboard.writeText(zoneIa.value);e.target.textContent='Texte copié : collez-le dans votre IA';}catch{zoneIa.select();e.target.textContent='Copiez le texte ci-dessous';}};
-form.onsubmit=e=>{e.preventDefault();
-  const f=Object.fromEntries(new FormData(form)), titre=`[Carte] ${f.commune} (${f.auteur})`;
-  if(e.submitter?.value==='github'){
-    const q=new URLSearchParams({template:'connecter.yml',title:titre,commune:f.commune,projet:`Carte de ${f.commune} par ${f.auteur}`,code:f.lien});
-    window.open(`https://github.com/${DEPOT}/issues/new?${q}`,'_blank','noopener');
-  }else location.href=`mailto:${MAIL}?subject=${encodeURIComponent(titre)}&body=${encodeURIComponent(`Ma carte : ${f.lien}\nCommune ou territoire : ${f.commune}\nNom à afficher : ${f.auteur}\n\nJe confirme en être l'auteur et j'accepte la clause de contribution : https://github.com/${DEPOT}/blob/main/CONTRIBUTING.md`)}`;
-};
+$('#ia').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(phrase.textContent);b.textContent='Copiée : collez-la dans votre IA';}catch{getSelection().selectAllChildren(phrase);b.textContent='Copiez la phrase sélectionnée';}};
 filtre.oninput=()=>{montre=12;dessine();};
 plus.onclick=()=>{montre+=24;dessine();};
 const p=new URLSearchParams(location.search), code=p.get('commune');
-for(const [cle,champ] of [['nom','commune'],['lien','lien']])if(p.get(cle))form.elements[champ].value=p.get(cle).slice(0,300);
+if(p.get('nom'))direPhrase(p.get('nom').replace(/[^\p{L}\p{N} ()'’.-]/gu,'').slice(0,80));
 if(p.get('mode')==='connecter')mode(true);
 if(/^(\d{5}|2[AB]\d{3})$/.test(code||''))json(`https://geo.api.gouv.fr/communes/${code}?fields=nom,code`).then(c=>choisir(c,p.get('m'))).catch(()=>{});

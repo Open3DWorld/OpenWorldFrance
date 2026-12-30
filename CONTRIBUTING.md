@@ -4,4 +4,5 @@ En proposant une contribution (issue ou pull request), tu autorises OpenWorldFra
 
 Tu confirmes avoir le droit de la proposer. Ta ville et ton propre projet restent à toi.
 
-Pour connecter une carte : voir [la structure](docs/STRUCTURE.md).
+Pour mettre une carte en ligne : donne [openworldfrance.fr/agent.md](https://openworldfrance.fr/agent.md) à ton IA.
+Le format : voir [la structure](docs/STRUCTURE.md).
