@@ -38,3 +38,12 @@ body.commun article.billet{margin:0}
 body.commun.presse:not(.packs):not(.nous) main{max-width:1040px}
 body.commun .pr-grille:not(.pr-logos) a:first-child:nth-last-child(odd){grid-column:1/-1}
 @media(max-width:600px){body.commun .pr-grille:not(.pr-logos){grid-template-columns:1fr}}
+/* billets complets */
+body.commun.blogue main>article{max-width:760px;margin:0 auto}
+body.commun.blogue article h2{font:700 27px/1.2 Brico,system-ui,sans-serif;letter-spacing:-.015em;margin:44px 0 0}
+body.commun.blogue article p,body.commun.blogue article li{font-size:17px;line-height:1.7}
+body.commun.blogue article ul{margin:18px 0 0;padding-left:22px}
+body.commun.blogue article li{margin-top:8px}
+body.commun.blogue article figure{margin:30px 0 0}
+body.commun.blogue article figure img{display:block;width:100%;height:auto;border-radius:18px;background:#fff}
+body.commun.blogue article figcaption{margin-top:8px;font-size:13px;color:var(--grey)}
